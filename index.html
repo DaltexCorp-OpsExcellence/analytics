@@ -123,6 +123,103 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .product-card:hover .pc-arrow{background:var(--orange)}
 .pc-arrow i{font-size:13px;color:#fff}
 
+/* ── PRODUCTS: glassy Orchards / Pivot accordion ── */
+.prod-band{position:relative;background:linear-gradient(135deg,#e8eefb 0%,#dde6f6 52%,#ece4f8 100%);border-radius:22px;padding:18px;overflow:hidden;margin-bottom:48px}
+.prod-band::before{content:'';position:absolute;top:-50px;right:-30px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(220,100,40,.24),transparent 70%);pointer-events:none}
+.prod-band::after{content:'';position:absolute;bottom:-70px;left:8%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.2),transparent 70%);pointer-events:none}
+.cat-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat-card{display:flex;align-items:center;gap:13px;padding:18px;border-radius:18px;cursor:pointer;text-align:left;font-family:var(--font);background:rgba(255,255,255,.52);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.78);box-shadow:0 10px 30px rgba(20,40,80,.12),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s}
+.cat-card:hover{transform:translateY(-2px)}
+.cat-card:focus-visible{outline:2px solid #DC6428;outline-offset:2px}
+.cat-card.active{background:rgba(20,40,80,.92);border-color:rgba(20,40,80,.9);box-shadow:0 14px 34px rgba(20,40,80,.28)}
+.cat-ico{width:46px;height:46px;border-radius:13px;background:rgba(20,40,80,.08);border:1px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;transition:.25s}
+.cat-name{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.3px;transition:color .25s}
+.cat-sub{font-size:12px;color:var(--text2);transition:color .25s}
+.cat-cnt{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--navy);background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);border-radius:20px;padding:4px 11px;white-space:nowrap;transition:.25s}
+.cat-card.active .cat-name{color:#fff}
+.cat-card.active .cat-sub{color:rgba(255,255,255,.65)}
+.cat-card.active .cat-ico,.cat-card.active .cat-cnt{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);color:#fff}
+.cat-ico{color:var(--navy)}  /* 2026-12-02: Orchards / Pivot icons = Vision's line icons (currentColor: navy, white when open) */
+.cat-panel{position:relative;z-index:1;display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),margin-top .5s cubic-bezier(.2,.8,.2,1)}
+.cat-panel.open{grid-template-rows:1fr;margin-top:16px}
+.cat-panel>div{overflow:hidden;min-height:0}
+.cat-inner{padding:16px;border-radius:18px;background:rgba(255,255,255,.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7)}
+.cat-grid{display:none;margin-bottom:0}
+.cat-grid.show{display:grid}
+.cat-panel .cat-grid.show>.product-card{opacity:0;translate:0 16px;scale:.97}
+.cat-panel.open .cat-grid.show>.product-card{animation:catRise .5s cubic-bezier(.2,.8,.2,1) forwards}
+.cat-grid>.product-card:nth-child(2){animation-delay:90ms}
+.cat-grid>.product-card:nth-child(3){animation-delay:180ms}
+.cat-grid>.product-card:nth-child(4){animation-delay:270ms}
+.cat-grid>.product-card:nth-child(5){animation-delay:360ms}
+@keyframes catRise{to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:640px){.cat-row{grid-template-columns:1fr}.cat-sub{display:none}}
+@media(prefers-reduced-motion:reduce){.cat-panel,.cat-card{transition:none}.cat-panel.open .cat-grid.show>.product-card{animation:none;opacity:1;translate:0 0;scale:1}}
+/* Compact glass product tiles inside the Orchards / Pivot panel (design 1) */
+.cat-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cat-grid .product-card{border-radius:14px;padding:14px;background:rgba(255,255,255,.76)}
+.cat-grid .pc-badge,.cat-grid .pc-desc,.cat-grid .pc-divider{display:none}
+.cat-grid .pc-header{padding:0 36px 0 0;align-items:center;gap:11px}
+.cat-grid .pc-icon{width:40px;height:40px;border-radius:11px;font-size:20px;border:1px solid rgba(255,255,255,.7)}
+.cat-grid .pc-name{font-size:14.5px;margin-bottom:1px}
+.cat-grid .pc-counts{margin-top:1px;gap:0}
+.cat-grid .pc-count,.cat-grid .pc-count.live{background:none;border:none;border-radius:0;padding:0;font-size:11px;font-weight:500;color:var(--text2)}
+.cat-grid .pc-count i{display:none}
+.cat-grid .pc-count+.pc-count::before{content:'·';margin:0 5px}
+.cat-grid .pc-footer{padding:11px 0 0}
+.cat-grid .pc-dashboards{gap:5px}
+.cat-grid .pc-dash-chip{font-size:10px;font-weight:600;padding:2px 7px;background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.cat-grid .pc-dash-chip.live{background:rgba(240,253,244,.85);color:#15803d;border-color:#bbf7d0}
+.cat-grid .pc-dash-chip.has-access{background:#dcfce7;color:#15803d;border-color:#86efac}
+.cat-grid .pc-arrow{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%}
+.cat-grid .pc-arrow i{font-size:12px}
+.cat-grid .product-card:hover .pc-arrow{background:#DC6428}
+.cat-grid .product-card:focus-visible{outline:2px solid #DC6428;outline-offset:2px}
+/* Drill-down (products → dashboards, departments → dashboards) */
+.drill-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-height:28px}
+.drill-back{display:inline-flex;align-items:center;gap:5px;font-family:var(--font);font-size:11.5px;font-weight:600;color:var(--navy);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);border-radius:8px;padding:5px 10px;cursor:pointer;transition:color .15s,border-color .15s;flex-shrink:0}
+.drill-back:hover{color:#DC6428;border-color:#fed7aa}
+.drill-back:focus-visible,.drill-open:focus-visible,.dtile:focus-visible{outline:2px solid #DC6428;outline-offset:2px}
+.drill-back i{font-size:13px}
+.drill-crumb{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drill-crumb .sep{color:var(--text3);font-weight:500}
+.drill-crumb .up{color:var(--text2);font-weight:600}
+.drill-open{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--text2);text-decoration:none;white-space:nowrap}
+.drill-open:hover{color:#DC6428}
+.dtile{display:block;width:100%;position:relative;text-decoration:none;color:inherit;text-align:left;font-family:var(--font);border-radius:14px;padding:14px;background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(20,40,80,.1);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.dtile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,40,80,.18);background:rgba(255,255,255,.86)}
+.dtile.soon,.dtile.locked{cursor:default}
+.dtile.soon:hover,.dtile.locked:hover{transform:none;box-shadow:0 4px 14px rgba(20,40,80,.1);background:rgba(255,255,255,.76)}
+.dtile.soon .dt-head,.dtile.soon .dt-desc{opacity:.5}
+.dtile.locked .dt-head,.dtile.locked .dt-desc{opacity:.55;filter:grayscale(.5)}
+.dt-head{display:flex;align-items:center;gap:11px}
+.dt-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid rgba(255,255,255,.7)}
+.dt-txt{flex:1;min-width:0}
+.dt-name{font-size:14px;font-weight:700;color:var(--navy);line-height:1.25}
+.dt-pill{display:inline-flex;align-items:center;gap:3px;margin-top:4px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:20px;border:1px solid}
+.dt-pill i{font-size:10px}
+.dt-pill.live{color:#15803d;background:#f0fdf4;border-color:#bbf7d0}
+.dt-pill.new{color:#c2410c;background:#fff7ed;border-color:#fed7aa}
+.dt-pill.soon,.dt-pill.lock{color:#4a5778;background:#f4f6fb;border-color:var(--border)}
+.dt-pill.prot{color:#6d28d9;background:#ede9fe;border-color:#ddd6fe}
+.dt-pill.prev{color:#c2410c;background:#fff7ed;border-color:#fed7aa}
+.dt-arrow{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.dt-arrow i{font-size:12px}
+.dtile:hover .dt-arrow{background:#DC6428}
+.dt-desc{font-size:11.5px;color:var(--text2);line-height:1.5;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dtile .req-btn{margin-top:10px}
+.drill-grid.show>.dtile{opacity:0;translate:0 16px;scale:.97;animation:catRise .5s cubic-bezier(.2,.8,.2,1) forwards}
+@media(prefers-reduced-motion:reduce){.drill-grid.show>.dtile{animation:none;opacity:1;translate:0 0;scale:1}}
+.dept-card[data-dept]:focus-visible{outline:2px solid #DC6428;outline-offset:2px}
+.dept-card.active{background:rgba(20,40,80,.92);border-color:rgba(20,40,80,.9)}
+.dept-card.active .dept-name{color:#fff}
+.dept-card.active .dept-sub{color:rgba(255,255,255,.65)}
+.dept-card.active .dept-icon{background:rgba(255,255,255,.14)!important}
+.dept-panel{margin-bottom:48px}
+.prod-band .product-card{background:rgba(255,255,255,.74);backdrop-filter:blur(10px) saturate(130%);-webkit-backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(20,40,80,.1),inset 0 1px 0 rgba(255,255,255,.8)}
+.prod-band .product-card:hover{background:rgba(255,255,255,.85);box-shadow:0 14px 32px rgba(20,40,80,.18),inset 0 1px 0 rgba(255,255,255,.9);border-color:rgba(255,255,255,.95)}
+.prod-band .pc-divider{background:rgba(20,40,80,.08)}
+
 /* ── DEPT SECTION ── */
 .dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:48px}
 .dept-card{background:var(--white);border-radius:var(--r2);border:1px solid var(--border);padding:18px;display:flex;align-items:center;gap:12px;cursor:default;opacity:.55}
@@ -130,6 +227,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .dept-name{font-size:13px;font-weight:600;color:var(--navy)}
 .dept-sub{font-size:11px;color:var(--text3);margin-top:2px}
 .dept-badge{margin-left:auto;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#f4f6fb;color:#8a95b0;border:1px solid var(--border);flex-shrink:0}
+/* 2026-12-02: one layout for every department card — icon + text top-aligned, status badge on its own row under the text */
+.dept-card{align-items:flex-start!important;align-content:space-between;flex-wrap:wrap;row-gap:8px}
+.dept-card>div:not(.dept-icon):not(.dept-badges){flex:1 1 calc(100% - 52px);min-width:0}
+.dept-card>.dept-badge{margin-left:52px}
+.dept-badges{display:flex;flex-direction:row;gap:5px;flex-basis:100%;padding-left:52px}  /* 2026-12-02: badges on their own row so they never cover the title (was a right-hand column: "Operations" hid under Preview) */
+.cat-grid .pc-counts{flex-wrap:nowrap;white-space:nowrap}  /* 2026-12-02: keep "1 Live · 2 Coming Soon" on one line (the dot was wrapping alone) */
 .badge-new{background:#DC6428;color:#fff;border-color:#DC6428}
 
 /* ── RECENT ACTIVITY ── */
@@ -187,8 +290,54 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 }
 
 /* ── ACCESS SIDE PANEL ── */
-.access-panel{position:fixed;top:0;right:-480px;width:460px;max-width:100vw;height:100vh;background:#fff;border-left:1px solid var(--border);box-shadow:-4px 0 24px rgba(20,40,80,.1);z-index:400;display:flex;flex-direction:column;transition:right .3s cubic-bezier(.4,0,.2,1);font-family:var(--font)}
+.access-panel{position:fixed;top:0;right:-1180px;width:1140px;max-width:100vw;height:100vh;background:#fff;border-left:1px solid var(--border);box-shadow:-4px 0 24px rgba(20,40,80,.1);z-index:400;display:flex;flex-direction:column;transition:right .3s cubic-bezier(.4,0,.2,1);font-family:var(--font)}
 .access-panel.open{right:0}
+/* ── ACCESS SPLIT VIEW (option B) ── */
+.ap-split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:16px;background:var(--bg);overflow:hidden}
+.ap-left{display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.ap-right{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;overflow-y:auto;min-height:0;box-shadow:var(--shadow)}
+.ap-listbox{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:6px}
+.ap-lr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--border);background:#fff;cursor:pointer;text-align:left;font-family:var(--font)}
+.ap-lr:hover{background:#fafbfd}
+.ap-lr.sel{background:#eff3fb;box-shadow:inset 3px 0 0 #DC6428}
+.ap-lr .nm{display:block;font-size:13px;font-weight:600;color:var(--navy)}
+.ap-lr .sb{display:block;font-size:11px;color:var(--text2);margin-top:1px}
+.ap-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ap-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ap-b-admin{background:#142850;color:#fff}
+.ap-b-assigned{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.ap-b-hub{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.ap-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.ap-fact{background:var(--bg);border-radius:8px;padding:10px 12px}
+.ap-fl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
+.ap-fv{font-size:13px;font-weight:600;color:var(--navy);margin-top:3px}
+.ap-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}
+.ap-tabs{display:inline-flex}
+.ap-tab{font:600 12px var(--font);border:1px solid var(--border);background:#fff;color:var(--text2);padding:7px 14px;cursor:pointer}
+.ap-tab:first-child{border-radius:8px 0 0 8px}.ap-tab:last-child{border-radius:0 8px 8px 0;border-left:0}
+.ap-tab.on{background:#142850;border-color:#142850;color:#fff}
+.ap-grid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr)) 48px;gap:6px;align-items:center;text-align:center;font-size:11px;color:var(--text2)}
+.ap-cell{height:30px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:var(--font)}
+.ap-cell.y{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.ap-cell.na{background:#fff;border-style:dashed;color:#c5ccdc;font-size:11px;font-weight:500}
+.ap-editing .ap-cell:not(.na){cursor:pointer;outline:1px dashed #DC6428;outline-offset:1px}
+.ap-dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.ap-tg{width:42px;height:24px;border-radius:999px;border:0;background:#e2e6f0;position:relative;cursor:default}
+.ap-tg::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.ap-tg.on{background:#16a34a}.ap-tg.on::after{left:21px}
+.ap-editing .ap-tg{cursor:pointer;outline:1px dashed #DC6428;outline-offset:2px}
+.ap-btn{min-height:38px;padding:0 16px;border-radius:8px;font:700 13px var(--font);cursor:pointer}
+.ap-btn.pri{background:#142850;color:#fff;border:1px solid #142850}
+.ap-btn.sec{background:#fff;color:#142850;border:1px solid var(--border)}
+.ap-btn.dng{background:#fff;color:#dc2626;border:1px solid #fecaca}
+.ap-btn.org{background:#DC6428;color:#fff;border:1px solid #DC6428}
+.ap-btn:disabled{opacity:.6;cursor:wait}
+.ap-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.ap-scope>div{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--navy)}
+.ap-act{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:12px;color:var(--text2)}
+.ap-act .t{margin-left:auto;font-family:var(--mono);font-size:11px}
+@media (max-width:820px){.ap-split{grid-template-columns:1fr;overflow-y:auto}.ap-left,.ap-right{overflow:visible}.ap-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .access-overlay{display:none;position:fixed;inset:0;background:rgba(14,31,61,.18);z-index:300}
 .access-overlay.open{display:block}
 .ap-head{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--navy)}
@@ -209,6 +358,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .atags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .atag{font-size:10px;padding:2px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--border);color:var(--text2);font-weight:500}
 .atag.warn{background:#fef3c7;border-color:#fde68a;color:#92400e}
+.atag.admin{background:#142850;border-color:#142850;color:#fff}
+.atag.hub{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
+.ap-search{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-bottom:8px}
+.ap-search i{color:var(--text3);font-size:14px}
+.ap-search input{flex:1;border:0;outline:0;font-size:13px;font-family:var(--font);color:var(--navy);background:transparent}
+.ap-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ap-chip{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text2);cursor:pointer;font-family:var(--font)}
+.ap-chip.on{background:#142850;border-color:#142850;color:#fff}
+.abtn-assign{font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid #DC6428;background:#fff;color:#DC6428;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.abtn-assign:hover{background:#DC6428;color:#fff}
 .abtns{display:flex;gap:4px;flex-shrink:0;margin-top:1px}
 .abtn-sm{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text3);transition:.15s}
 .abtn-sm:hover{background:var(--bg);color:var(--navy)}
@@ -353,6 +512,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 @keyframes shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
 .sk{background:var(--bg);background-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.07) 30px,transparent 60px);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.3s infinite linear;border-radius:5px;display:inline-block;vertical-align:middle}
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <!-- Branded loading splash: navy ground + animated Signature-bars mark, shown instantly
@@ -381,7 +541,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   </div>
   <div class="topbar-right">
     <span class="staging-badge" id="dalStgBadge" style="display:none"><span class="staging-dot"></span>Staging</span><script>if(location.pathname.indexOf("/dalos-analytics-dev/")===0){var _b=document.getElementById("dalStgBadge");if(_b)_b.style.display="inline-flex";}</script>
-    <div class="topbar-badge"><i class="ti ti-circle-dot" style="font-size:10px"></i> Season 2025/26</div>
+    <div class="topbar-badge"><i class="ti ti-circle-dot" style="font-size:10px"></i> Season 2026/27</div>
     <a id="usage-logs-btn" class="manage-access-btn" href="logs.html" title="Dashboard usage logs" style="display:none;text-decoration:none"><i class="ti ti-chart-histogram" style="font-size:13px"></i>Usage Logs</a>
     <script>
       /* Reveal the Usage Logs button only for the owner. Authoritative check via
@@ -413,10 +573,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div class="hero-title">Welcome to<br><span style="color:#fff">Dal</span><span style="color:#DC6428">OS</span><span style="color:#fff"> Analytics</span></div>
     <div class="hero-sub">Your central hub for data-driven decisions across products, operations, and departments. Select a product or department below to explore its dashboards.</div>
     <div class="hero-stats">
-      <div class="hstat"><div class="hstat-val">3</div><div class="hstat-lbl">Live Products</div></div>
-      <div class="hstat"><div class="hstat-val">4</div><div class="hstat-lbl">Products Planned</div></div>
+      <div class="hstat"><div class="hstat-val" id="h-live-products">5</div><div class="hstat-lbl">Live Products</div></div>
       <div class="hstat"><div class="hstat-val" id="h-nw-top">—</div><div class="hstat-lbl">Season NW</div></div>
-      <div class="hstat"><div class="hstat-val">2025/26</div><div class="hstat-lbl">Active Season</div></div>
+      <div class="hstat"><div class="hstat-val">2026/27</div><div class="hstat-lbl">Active Season</div></div>
     </div>
   </div>
 </div>
@@ -432,10 +591,33 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
   </div>
 
-  <div class="product-grid">
+  <div class="prod-band">
+
+    <div class="cat-row">
+      <button type="button" class="cat-card" id="cat-orchards" aria-expanded="false" aria-controls="cat-panel" onclick="pickCat('orchards')">
+        <div class="cat-ico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="15" r="10" fill="currentColor" opacity=".18"/><circle cx="14" cy="17" r="6" fill="currentColor" opacity=".35"/><circle cx="25" cy="13" r="6" fill="currentColor" opacity=".35"/><rect x="18.5" y="22" width="3" height="12" rx="1.5" fill="currentColor"/><path d="M8 34h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><div class="cat-name">Orchards</div><div class="cat-sub">Tree &amp; vine fruit</div></div>
+        <span class="cat-cnt">4 products</span>
+      </button>
+      <button type="button" class="cat-card" id="cat-pivot" aria-expanded="false" aria-controls="cat-panel" onclick="pickCat('pivot')">
+        <div class="cat-ico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="currentColor" opacity=".16"/><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity=".6"/><path d="M20 20L31 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></div>
+        <div><div class="cat-name">Pivot</div><div class="cat-sub">Field / pivot crops</div></div>
+        <span class="cat-cnt">1 product</span>
+      </button>
+    </div>
+
+    <div class="cat-panel" id="cat-panel"><div><div class="cat-inner">
+    <div class="drill-bar">
+      <button type="button" class="drill-back" onclick="prodBack()"><i class="ti ti-arrow-left"></i> Back</button>
+      <div class="drill-crumb" id="prod-crumb"></div>
+      <a class="drill-open" id="prod-open" href="#" style="display:none"></a>
+    </div>
+
+    <!-- ORCHARDS -->
+    <div class="product-grid cat-grid" id="grid-orchards">
 
     <!-- GRAPES — LIVE -->
-    <div class="product-card" id="pc-grapes" onclick="window.location='daltex_grapes.html'">
+    <div class="product-card" id="pc-grapes" data-prod="grapes">
       <span class="pc-badge badge-live"><i class="ti ti-circle-dot" style="font-size:9px"></i> Live</span>
       <div class="pc-header">
         <div class="pc-icon" style="background:#f0fdf4">🍇</div>
@@ -461,7 +643,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
 
     <!-- CITRUS -->
-    <div class="product-card" id="pc-citrus" onclick="window.location='citrus_hub.html'">
+    <div class="product-card" id="pc-citrus" data-prod="citrus">
       <span class="pc-badge badge-live"><i class="ti ti-circle-dot" style="font-size:9px"></i> Live</span>
       <div class="pc-header">
         <div class="pc-icon" style="background:#fff7ed">🍊</div>
@@ -486,7 +668,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
 
     <!-- MANGO -->
-    <div class="product-card" id="pc-mango" onclick="window.location='mango_hub.html'">
+    <div class="product-card" id="pc-mango" data-prod="mango">
       <span class="pc-badge badge-live"><i class="ti ti-circle-dot" style="font-size:9px"></i> Live</span>
       <div class="pc-header">
         <div class="pc-icon" style="background:#fffbeb">🥭</div>
@@ -512,7 +694,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
 
     <!-- POMEGRANATE -->
-    <div class="product-card" id="pc-pomegranate" onclick="window.location='pom_hub.html'">
+    <div class="product-card" id="pc-pomegranate" data-prod="pomegranate">
       <span class="pc-badge badge-live"><i class="ti ti-circle-dot" style="font-size:9px"></i> Live</span>
       <div class="pc-header">
         <div class="pc-icon" style="background:#fdf2f8">🍎</div>
@@ -537,7 +719,202 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       </div>
     </div>
 
-  </div>
+    </div><!-- /grid-orchards -->
+
+    <!-- PIVOT -->
+    <div class="product-grid cat-grid" id="grid-pivot">
+
+    <!-- SWEET POTATOES (access key: potatoes) -->
+    <div class="product-card" id="pc-potatoes" data-prod="potatoes">
+      <span class="pc-badge badge-live"><i class="ti ti-circle-dot" style="font-size:9px"></i> Live</span>
+      <div class="pc-header">
+        <div class="pc-icon" style="background:#fbeee6">🍠</div>
+        <div class="pc-info">
+          <div class="pc-name">Sweet Potatoes</div>
+          <div class="pc-desc">Sweet potato export shipments, container tracking and market performance.</div>
+          <div class="pc-counts">
+            <span class="pc-count live"><i class="ti ti-circle-dot"></i>1 Live</span>
+            <span class="pc-count"><i class="ti ti-clock"></i>2 Coming Soon</span>
+          </div>
+        </div>
+      </div>
+      <div class="pc-divider"></div>
+      <div class="pc-footer">
+        <div class="pc-dashboards">
+          <span class="pc-dash-chip live" data-db="shipments">Shipments</span>
+          <span class="pc-dash-chip" data-db="qc">QC</span>
+          <span class="pc-dash-chip" data-db="harvest">Harvest</span>
+        </div>
+        <div class="pc-arrow"><i class="ti ti-arrow-right"></i></div>
+      </div>
+    </div>
+
+    </div><!-- /grid-pivot -->
+
+    <!-- A product's dashboards (filled by the drill-down script) -->
+    <div class="product-grid cat-grid drill-grid" id="grid-dash"></div>
+
+    </div></div></div><!-- /cat-panel -->
+  </div><!-- /prod-band -->
+  <script>
+  /* Homepage drill-down: Orchards/Pivot → products → dashboards, and
+     Departments → dashboards. Dashboard lists mirror the hub pages. Access uses
+     window.__DAL_ACC (set by checkAnalyticsAccess); if it isn't known yet the
+     cards open normally and each dashboard page's own gate still applies. */
+  (function(){
+    var CAT_NAME={orchards:'Orchards',pivot:'Pivot'};
+    var DASH={
+      grapes:{name:'Grapes',hub:'daltex_grapes.html',items:[
+        {k:'shipments',n:'Shipments',ic:'📦',bg:'#f0fdf4',st:'live',href:'grapes_overview_branded.html',d:'Full export shipment analysis — markets, farms, varieties, clients, carton types and data explorer.'},
+        {k:'qc',n:'Quality Control',ic:'🔬',bg:'#fef2f2',st:'live',href:'daltex_qc.html',d:'Major & minor defect rates, reason breakdowns, Pareto, heatmaps and root-cause analysis.'},
+        {k:'harvest',n:'Harvest Funnel',ic:'🌱',bg:'#f0fdf4',st:'live',href:'daltex_harvest_funnel.html',d:'From vine to shipment — harvest volumes, packhouse throughput, exportable output and shipped tonnage.'},
+        {k:'budget',n:'Labor Budget',ic:'💰',bg:'#f4f6fb',st:'live',href:'labor_budget.html?product=Grapes',d:'Labor budget vs actual — cost per feddan, buckets, operations and monthly tracking.'}]},
+      citrus:{name:'Citrus',hub:'citrus_hub.html',items:[
+        {k:'shipments',n:'Shipments',ic:'📦',bg:'#f0fdf4',st:'live',href:'citrus_overview.html',d:'Full export shipment analysis — markets, farms, categories, varieties, clients and carton types.'},
+        {k:'qc',n:'Quality Control',ic:'🔬',bg:'#eff6ff',st:'soon',d:'Container inspection results — defect analysis, benchmarking, Pareto and heatmaps.'},
+        {k:'harvest',n:'Harvest Funnel',ic:'🌱',bg:'#f0fdf4',st:'live',href:'citrus_harvest_funnel.html',d:'Harvest to packhouse to export conversion and budget vs actual, with a season compare mode.'},
+        {k:'budget',n:'Labor Budget',ic:'💰',bg:'#fef2f2',st:'live',href:'labor_budget.html?product=Citrus',d:'Labor budget vs actual — cost per feddan, buckets, operations and monthly tracking.'}]},
+      mango:{name:'Mango',hub:'mango_hub.html',items:[
+        {k:'shipments',n:'Shipments',ic:'📦',bg:'#f0fdf4',st:'live',href:'mango_overview.html',d:'Full export shipment analysis — markets, farms, varieties, clients and carton types.'},
+        {k:'qc',n:'Quality Control',ic:'🔬',bg:'#eff6ff',st:'new',href:'mango_qc.html',d:'Container inspection results — defect analysis across 5 sections, benchmarking, Pareto and heatmaps.'},
+        {k:'harvest',n:'Harvest Funnel',ic:'🌱',bg:'#f0fdf4',st:'soon',d:'Harvest to packhouse to export conversion and budget vs actual.'},
+        {k:'budget',n:'Labor Budget',ic:'💰',bg:'#fef2f2',st:'live',href:'labor_budget.html?product=Mango',d:'Labor budget vs actual — cost per feddan, buckets, operations and monthly tracking.'}]},
+      pomegranate:{name:'Pomegranate',hub:'pom_hub.html',items:[
+        {k:'shipments',n:'Shipments',ic:'📦',bg:'#f0fdf4',st:'live',href:'pom_overview.html',d:'Full export shipment analysis — markets, farms, varieties, clients and carton types.'},
+        {k:'qc',n:'Quality Control',ic:'🔬',bg:'#eff6ff',st:'new',href:'pom_qc.html',d:'Container inspection results — 4 sections with Critical / Major / Minor severity, Pareto and heatmaps.'},
+        {k:'harvest',n:'Harvest Funnel',ic:'🌱',bg:'#f0fdf4',st:'soon',d:'Harvest to packhouse to export conversion and budget vs actual.'},
+        {k:'budget',n:'Labor Budget',ic:'💰',bg:'#fef2f2',st:'live',href:'labor_budget.html?product=Pomegranate',d:'Labor budget vs actual — cost per feddan, buckets, operations and monthly tracking.'}]},
+      potatoes:{name:'Sweet Potatoes',hub:null,items:[
+        {k:'shipments',n:'Shipments',ic:'📦',bg:'#f0fdf4',st:'live',href:'sweet_potato_shipments.html',d:'Sweet potato export shipments, container tracking and market performance.'},
+        {k:'qc',n:'Quality Control',ic:'🔬',bg:'#eff6ff',st:'soon',d:'Container inspection results and defect analysis.'},
+        {k:'harvest',n:'Harvest Funnel',ic:'🌱',bg:'#f0fdf4',st:'soon',d:'Harvest to packhouse to export conversion tracking.'}]}
+    };
+    var DEPTS={
+      finance:{name:'Finance',hub:'finance_hub.html',acc:'finance',items:[
+        {k:'budget',n:'Orchards · Labor Budget',ic:'👷',bg:'#f0fdf4',st:'live',href:'labor_budget.html',d:'Labor cost budget vs actual across all products — buckets, farms, varieties and operations.'},
+        {k:'board_review',n:'Budget 2026 · Board Review',ic:'📊',bg:'#eef2fb',st:'protected',href:'budget-2026-board-review.html',d:'FY26 plan vs FY25 actual — P&L, mix, cost base, red flags and board asks. Opens to a passphrase prompt.'},
+        {k:'board_review',n:'Budget 2027 · Board Review',ic:'📊',bg:'#eef2fb',st:'protected',href:'budget-2027/index.html',d:'FY27 plan vs FY26 YTD — P&L, mix, cost base, red flags and drill-through. Opens to a passphrase prompt.'}]},
+      pm:{name:'Project Management',hub:'project_management_hub.html',items:[
+        {n:'Procurement',ic:'📦',bg:'#eef2fb',st:'live',sub:'procurement',d:'Inventory value, movement and stock health across all sites — on-hand, inbound/outbound and more.'},
+        {n:'Projects',ic:'🏗️',bg:'#f4f6fb',st:'soon',d:'Project timelines, milestones and delivery tracking.'}]},
+      procurement:{name:'Procurement',parent:'pm',hub:'procurement_hub.html',items:[
+        {n:'Main Inventory Tracking',ic:'📊',bg:'#eef2fb',st:'live',href:'inventory_tracking.html',d:'On-hand value, inbound/outbound by category, site, brand and department, movement tiers and drill-through.'}]},
+      ops:{name:'Operations',hub:null,items:[
+        {n:'Cooling Room Monitor',ic:'❄️',bg:'#f5f3ff',st:'preview',href:'cooling_room_monitor.html',d:'Live bins, lots and days in room per packhouse — by class, size, variety and category, with alerts and transaction history.'}]}
+    };
+    var PILL={live:['Live','live'],new:['New','new'],soon:['Coming soon','soon'],protected:['Protected','prot'],preview:['Preview','prev']};
+
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function acc(){return window.__DAL_ACC;}
+    function canOpen(key,k){
+      var a=acc(); if(!a||a.admin||!key||!k) return true;
+      try{ return (a.dbs(key)||[]).indexOf(k)>-1; }catch(e){ return true; }
+    }
+    function tile(it,i,key,ctx){
+      var soon=it.st==='soon', locked=!soon&&!canOpen(key,it.k);
+      var p=PILL[it.st]||PILL.live;
+      var tag=(soon||locked)?'div':(it.sub?'button':'a');
+      var a='class="dtile'+(soon?' soon':'')+(locked?' locked':'')+'" style="animation-delay:'+(i*90)+'ms"';
+      if(tag==='a') a+=' href="'+esc(it.href)+'"';
+      if(tag==='button') a+=' type="button" onclick="deptDrill(\''+it.sub+'\')"';
+      var pill=locked?'<span class="dt-pill lock"><i class="ti ti-lock"></i> No access</span>':'<span class="dt-pill '+p[1]+'">'+p[0]+'</span>';
+      var h='<'+tag+' '+a+'><div class="dt-head"><div class="dt-ico" style="background:'+it.bg+'">'+it.ic+'</div>'
+        +'<div class="dt-txt"><div class="dt-name">'+esc(it.n)+'</div>'+pill+'</div>'
+        +(tag!=='div'?'<div class="dt-arrow"><i class="ti ti-arrow-right"></i></div>':'')+'</div>'
+        +'<div class="dt-desc">'+esc(it.d)+'</div>';
+      if(locked){
+        var rk=key+'-'+it.k, ac=acc(), sent=!!(ac&&ac.requested&&ac.requested.has&&ac.requested.has(rk));
+        h+='<button type="button" class="req-btn'+(sent?' sent':'')+'" data-req="'+esc(rk)+'" data-name="'+esc(ctx+' · '+it.n)+'">'
+          +(sent?'<i class="ti ti-check" style="font-size:12px"></i>Already requested':'<i class="ti ti-send" style="font-size:12px"></i>Request access')+'</button>';
+      }
+      return h+'</'+tag+'>';
+    }
+    function renderTiles(grid,items,key,ctx){
+      grid.classList.remove('show');
+      grid.innerHTML=items.map(function(it,i){return tile(it,i,key,ctx);}).join('');
+      void grid.offsetWidth; grid.classList.add('show');
+    }
+    function setBar(prefix,parts,hub){
+      var c=document.getElementById(prefix+'-crumb'), o=document.getElementById(prefix+'-open');
+      c.innerHTML=parts.map(function(t,i){return '<span class="'+(i<parts.length-1?'up':'')+'">'+esc(t)+'</span>';}).join('<span class="sep">›</span>');
+      if(hub){o.href=hub;o.innerHTML='Open full page <i class="ti ti-arrow-up-right"></i>';o.style.display='';}
+      else{o.style.display='none';}
+    }
+    function onReq(e){
+      var b=e.target.closest('.req-btn[data-req]'); if(!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var a=acc(); if(!a||!a.userId||b.classList.contains('sent')) return;
+      if(typeof requestAccess==='function') requestAccess(b.dataset.req,b.dataset.name,a.userId,b);
+    }
+
+    /* ── Products ── */
+    var ps={cat:null,prod:null};
+    function showCatLevel(){
+      ps.prod=null;
+      var g=document.getElementById('grid-dash'); g.classList.remove('show'); g.innerHTML='';
+      ['orchards','pivot'].forEach(function(x){document.getElementById('grid-'+x).classList.toggle('show',x===ps.cat);});
+      setBar('prod',[CAT_NAME[ps.cat]],null);
+    }
+    window.pickCat=function(k){
+      var panel=document.getElementById('cat-panel');
+      if(ps.cat===k&&ps.prod){showCatLevel();return;}
+      ['orchards','pivot'].forEach(function(x){var b=document.getElementById('cat-'+x);b.classList.remove('active');b.setAttribute('aria-expanded','false');});
+      if(ps.cat===k){panel.classList.remove('open');ps.cat=null;return;}
+      ps.cat=k;
+      var b=document.getElementById('cat-'+k); b.classList.add('active'); b.setAttribute('aria-expanded','true');
+      panel.classList.remove('open'); showCatLevel(); void panel.offsetWidth;
+      requestAnimationFrame(function(){panel.classList.add('open');});
+    };
+    function drillProduct(p){
+      var d=DASH[p]; if(!d) return;
+      ps.prod=p;
+      ['orchards','pivot'].forEach(function(x){document.getElementById('grid-'+x).classList.remove('show');});
+      renderTiles(document.getElementById('grid-dash'),d.items,p,d.name);
+      setBar('prod',[CAT_NAME[ps.cat],d.name],d.hub);
+    }
+    window.prodBack=function(){ if(ps.prod) showCatLevel(); else if(ps.cat) window.pickCat(ps.cat); };
+
+    var cp=document.getElementById('cat-panel');
+    cp.addEventListener('click',function(e){
+      var c=e.target.closest('.product-card'); if(!c||!cp.contains(c)) return;
+      if(e.target.closest('button,a')||c.classList.contains('locked')) return;
+      drillProduct(c.dataset.prod);
+    });
+    document.getElementById('grid-dash').addEventListener('click',onReq);
+    cp.querySelectorAll('.product-card').forEach(function(c){
+      c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+      c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click();}});
+    });
+
+    /* ── Departments ── */
+    var ds={k:null,sub:null};
+    function renderDept(k){
+      var d=DEPTS[k];
+      renderTiles(document.getElementById('dept-grid'),d.items,d.acc,d.name);
+      setBar('dept',d.parent?[DEPTS[d.parent].name,d.name]:[d.name],d.hub);
+    }
+    window.pickDept=function(k){
+      var panel=document.getElementById('dept-panel');
+      if(ds.k===k&&ds.sub){ds.sub=null;renderDept(k);return;}
+      document.querySelectorAll('.dept-card[data-dept]').forEach(function(c){c.classList.remove('active');c.setAttribute('aria-expanded','false');});
+      if(ds.k===k){panel.classList.remove('open');ds.k=null;return;}
+      ds.k=k; ds.sub=null;
+      var c=document.querySelector('.dept-card[data-dept="'+k+'"]'); c.classList.add('active'); c.setAttribute('aria-expanded','true');
+      panel.classList.remove('open'); renderDept(k); void panel.offsetWidth;
+      requestAnimationFrame(function(){panel.classList.add('open');});
+    };
+    window.deptDrill=function(sub){ ds.sub=sub; renderDept(sub); };
+    window.deptBack=function(){ if(ds.sub){ds.sub=null;renderDept(ds.k);} else if(ds.k) window.pickDept(ds.k); };
+    function wireDept(){   /* 2026-12-02: this script sits above the department cards/grid, so wire them once the page is parsed (was a TypeError: dept-grid null) */
+    document.getElementById('dept-grid').addEventListener('click',onReq);
+    document.querySelectorAll('.dept-card[data-dept]').forEach(function(c){
+      c.setAttribute('tabindex','0'); c.setAttribute('role','button'); c.setAttribute('aria-expanded','false'); c.setAttribute('aria-controls','dept-panel');
+      c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+    });
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireDept);else wireDept();
+  })();
+  </script>
 
   <!-- DEPARTMENTS -->
   <div class="section-header">
@@ -547,24 +924,24 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
   </div>
 
-  <div class="dept-grid">
+  <div class="dept-grid" style="margin-bottom:0">
     <div class="dept-card">
       <div class="dept-icon" style="background:#eff6ff"><i class="ti ti-truck" style="color:#2563eb;font-size:20px"></i></div>
       <div><div class="dept-name">Logistics</div><div class="dept-sub">Shipping & containers</div></div>
       <span class="dept-badge">Soon</span>
     </div>
-    <div class="dept-card" onclick="window.location='finance_hub.html'" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+    <div class="dept-card" data-dept="finance" onclick="pickDept('finance')" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
       <div class="dept-icon" style="background:#f0fdf4"><i class="ti ti-currency-dollar" style="color:#16a34a;font-size:20px"></i></div>
       <div style="flex:1;min-width:0"><div class="dept-name">Finance</div><div class="dept-sub">Budget vs actual · Labor</div></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+      <div class="dept-badges">
         <span class="dept-badge badge-new" style="margin-left:0">New</span>
         <span class="dept-badge" style="background:#f0fdf4;color:#16a34a;border-color:#bbf7d0;margin-left:0">Live</span>
       </div>
     </div>
-    <div class="dept-card" onclick="window.location='project_management_hub.html'" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+    <div class="dept-card" data-dept="pm" onclick="pickDept('pm')" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
       <div class="dept-icon" style="background:#eef2fb"><i class="ti ti-clipboard-list" style="color:#142850;font-size:20px"></i></div>
       <div style="flex:1;min-width:0"><div class="dept-name">Project Management</div><div class="dept-sub">Procurement · Inventory</div></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+      <div class="dept-badges">
         <span class="dept-badge badge-new" style="margin-left:0">New</span>
         <span class="dept-badge" style="background:#f0fdf4;color:#16a34a;border-color:#bbf7d0;margin-left:0">Live</span>
       </div>
@@ -574,10 +951,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       <div><div class="dept-name">HR</div><div class="dept-sub">Workforce analytics</div></div>
       <span class="dept-badge">Soon</span>
     </div>
-    <div class="dept-card" onclick="window.location='cooling_room_monitor.html'" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+    <div class="dept-card" data-dept="ops" onclick="pickDept('ops')" style="cursor:pointer;opacity:1;align-items:flex-start" onmouseover="this.style.boxShadow='var(--shadow2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
       <div class="dept-icon" style="background:#f5f3ff"><i class="ti ti-building" style="color:#7c3aed;font-size:20px"></i></div>
       <div style="flex:1;min-width:0"><div class="dept-name">Operations</div><div class="dept-sub">Cooling Room Monitor</div></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+      <div class="dept-badges">
         <span class="dept-badge" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa;margin-left:0">Preview</span>
       </div>
     </div>
@@ -592,6 +969,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       <span class="dept-badge">Soon</span>
     </div>
   </div>
+
+  <!-- Department dashboards (filled by the drill-down script) -->
+  <div class="cat-panel dept-panel" id="dept-panel"><div><div class="cat-inner">
+    <div class="drill-bar">
+      <button type="button" class="drill-back" onclick="deptBack()"><i class="ti ti-arrow-left"></i> Back</button>
+      <div class="drill-crumb" id="dept-crumb"></div>
+      <a class="drill-open" id="dept-open" href="#" style="display:none"></a>
+    </div>
+    <div class="product-grid cat-grid drill-grid" id="dept-grid"></div>
+  </div></div></div>
 
 
   <!-- AI DASHBOARD BUILDER — STANDALONE SECTION -->
@@ -653,16 +1040,26 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     </div>
     <button class="ap-close" onclick="closePanel()"><i class="ti ti-x"></i></button>
   </div>
-  <div class="ap-body" id="ap-body">
-    <button class="ap-share-btn" onclick="openModal()"><i class="ti ti-plus" style="font-size:15px"></i>Share access with someone</button>
-    <!-- Pending requests -->
-    <div id="ap-pending-wrap" style="display:none">
-      <div class="ap-sect" id="ap-pending-label" style="color:#92400e"><i class="ti ti-clock" style="font-size:11px;margin-right:4px"></i>Pending requests</div>
-      <div id="ap-pending-list"></div>
+  <div class="ap-body ap-split" id="ap-body">
+    <div class="ap-left">
+      <button class="ap-share-btn" onclick="openModal()"><i class="ti ti-plus" style="font-size:15px"></i>Share access with someone</button>
+      <!-- Pending requests -->
+      <div id="ap-pending-wrap" style="display:none">
+        <div class="ap-sect" id="ap-pending-label" style="color:#92400e;margin-top:0"><i class="ti ti-clock" style="font-size:11px;margin-right:4px"></i>Pending requests</div>
+        <div id="ap-pending-list"></div>
+      </div>
+      <!-- People who can open Analytics -->
+      <div class="ap-sect" id="ap-sect-label">Loading…</div>
+      <div class="ap-search"><i class="ti ti-search"></i><input type="text" id="ap-search-input" placeholder="Search by name, email or role…" oninput="apRender()" aria-label="Search users"></div>
+      <div class="ap-chips" id="ap-chips">
+        <button class="ap-chip on" data-f="all" onclick="apSetFilter(this)">All</button>
+        <button class="ap-chip" data-f="admin" onclick="apSetFilter(this)">Admins</button>
+        <button class="ap-chip" data-f="assigned" onclick="apSetFilter(this)">Assigned</button>
+        <button class="ap-chip" data-f="hub" onclick="apSetFilter(this)">Hub only</button>
+      </div>
+      <div class="ap-listbox"><div id="ap-user-list"><div style="text-align:center;padding:24px 0;color:var(--text3);font-size:13px"><i class="ti ti-loader-2" style="font-size:20px;display:block;margin:0 auto 8px;animation:spin 1s linear infinite"></i>Loading users…</div></div></div>
     </div>
-    <!-- Active access -->
-    <div class="ap-sect" id="ap-sect-label">Loading…</div>
-    <div id="ap-user-list"><div style="text-align:center;padding:24px 0;color:var(--text3);font-size:13px"><i class="ti ti-loader-2" style="font-size:20px;display:block;margin:0 auto 8px;animation:spin 1s linear infinite"></i>Loading users…</div></div>
+    <div class="ap-right" id="ap-detail"><div style="text-align:center;padding:60px 0;color:var(--text3);font-size:13px">Select a person to see their access.</div></div>
   </div>
 </div>
 
@@ -840,64 +1237,277 @@ function getUserJwt(){
 }
 function sbH(){return {apikey:SB_ANON,Authorization:'Bearer '+getUserJwt(),'Content-Type':'application/json'};}
 
-// ── PANEL: load only users with Analytics permissions ──
+// ── PANEL (split view): everyone who can open DalOS Analytics ──
+// Mirrors has_analytics_access(): active admin OR a row in analytics_access.
+// Dashboard-level permissions (dal_analytics_permissions) are merged in per user.
+var _apEntries=[], _apFilter='all', _apSel=null, _apTab='p', _apEdit=false, _apDraft=null;
+var AP_PRODS=[['grapes','Grapes'],['citrus','Citrus'],['mango','Mango'],['pomegranate','Pomegranate'],['potatoes','Sweet Potatoes']];
+var AP_DBS=[['shipments','Shipments'],['qc','QC'],['harvest','Harvest'],['budget','Budget']];
+var AP_NA={potatoes:['budget']}; // no Sweet Potatoes budget dashboard
+var AP_DEPTS=[
+  {g:'Finance',p:'finance',k:'budget',n:'Orchards · Labor Budget',d:'Labor budget vs actual across all products'},
+  {g:'Finance',p:'finance',k:'board_review',n:'Budget Board Review',d:'Budget 2026 and 2027 board packs',tag:'Passphrase'},
+  {g:'Project Management · Procurement',p:'operations',k:'inventory',n:'Main Inventory Tracking',d:'On-hand value, inbound and outbound by site'},
+  {g:'Operations',incl:true,n:'Cooling Room Monitor',d:'Open to everyone who can open Analytics'}
+];
+var AP_STATUS={admin:['Admin · full access','ap-b-admin','#142850'],assigned:['Dashboards assigned','ap-b-assigned','#16a34a'],hub:['Hub only','ap-b-hub','#DC6428']};
+
+// Normalise a permission config (nested or legacy) into {product:[dashboards]} limited to valid keys
+function apAccessOf(p){
+  var out={}; if(!p) return out; var cfg=p.config||{};
+  var keys=AP_PRODS.map(function(x){return x[0];}).concat(['finance','operations']);
+  keys.forEach(function(k){
+    var valid=smProdDbs(k), list=[];
+    if(cfg.access&&typeof cfg.access==='object'){ list=cfg.access[k]||[]; }
+    else {
+      var prods=cfg.products||[], dbs=cfg.dashboards;
+      if(!prods.length||prods.indexOf(k)>-1){ list=dbs?dbs:valid; }
+    }
+    list=list.filter(function(d){return valid.indexOf(d)>-1;});
+    if(list.length) out[k]=list.slice();
+  });
+  return out;
+}
+function apCount(acc){var n=0;AP_PRODS.forEach(function(x){n+=(acc[x[0]]||[]).length;});return n;}
+function apDeptCount(acc){return ((acc.finance||[]).length)+((acc.operations||[]).length);}
+function apFmtDate(v){if(!v)return '—';var d=new Date(v);if(isNaN(d))return '—';return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+
 async function loadPanelUsers(){
   var list=document.getElementById('ap-user-list');
-  var sect=document.getElementById('ap-sect-label');
   list.innerHTML='<div style="text-align:center;padding:24px 0;color:var(--text3);font-size:13px"><i class="ti ti-loader-2" style="font-size:20px;display:block;margin:0 auto 8px;animation:spin 1s linear infinite"></i>Loading…</div>';
   try{
-    // Join permissions with users
-    var res=await fetch(SB_URL+'/rest/v1/'+DAP+'?select=id,role,config,expires_at,user_id,users!dal_analytics_permissions_user_id_fkey(id,full_name,email,role)&order=users(full_name).asc',{headers:sbH()});
-    var perms=await res.json();
-    if(!Array.isArray(perms)){throw new Error(perms.message||'Failed to load');}
-    // Filter out expired
-    var now=new Date();
-    var active=perms.filter(function(p){return !p.expires_at||new Date(p.expires_at)>now;});
-    sect.textContent='Analytics access — '+active.length+' user'+(active.length!==1?'s':'');
-    if(!active.length){
-      list.innerHTML='<div style="text-align:center;padding:24px 0;color:var(--text3);font-size:13px">No users have been granted access yet.<br>Click <b>Share access</b> to add someone.</div>';
-      return;
-    }
-    list.innerHTML=active.map(function(p){
-      var u=p.users||{};
-      var name=u.full_name||u.email||'Unknown';
-      var initials=getInitials(name);
-      var col=getAvColor(name);
-      var role=p.role||'viewer';
-      var cfg=p.config||{};
-      var expiring=p.expires_at&&(new Date(p.expires_at)-now)<3*24*3600*1000;
-      var expDays=p.expires_at?Math.ceil((new Date(p.expires_at)-now)/86400000):null;
-      // Build per-product access tags (new format), fallback to legacy flat lists
-      var accTags='';
-      if(cfg.access&&typeof cfg.access==='object'){
-        accTags=Object.keys(cfg.access).filter(function(pr){return (cfg.access[pr]||[]).length;})
-          .map(function(pr){return '<span class="atag">'+escH(pr)+': '+escH((cfg.access[pr]||[]).join(', '))+'</span>';}).join('');
-      } else {
-        var prods=(cfg.products||[]);var dbs=(cfg.dashboards||[]);
-        accTags=prods.map(function(x){return '<span class="atag">'+escH(x)+'</span>';}).join('')
-          +dbs.map(function(x){return '<span class="atag">'+escH(x)+'</span>';}).join('');
-      }
-      var tags=accTags
-        +(expiring?'<span class="atag warn"><i class="ti ti-clock" style="font-size:9px"></i> Expires in '+expDays+' day'+(expDays!==1?'s':'')+'</span>':'');
-      return '<div class="arow'+(expiring?' expiring':'')+'" id="arow-'+p.id+'">'
-        +'<div class="aav" style="background:'+col[0]+';color:'+col[1]+'">'+initials+'</div>'
-        +'<div class="ainfo">'
-          +'<div class="aname">'+escH(name)+'</div>'
-          +'<div class="arole-lbl">'+escH(role.replace(/_/g,' '))+'</div>'
-          +'<div class="atags">'+(tags||'<span class="atag" style="color:var(--text3)">No products set</span>')+'</div>'
-        +'</div>'
-        +'<div class="abtns">'
-          +'<button class="abtn-sm" title="Edit access" onclick="editUserById(\''+p.id+'\')" ><i class="ti ti-edit"></i></button>'
-          +'<button class="abtn-sm del" title="Revoke Analytics access" onclick="revokeUser(\''+p.id+'\',\''+escH(name)+'\',\''+(p.user_id||'')+'\',\''+escH(u.email||'')+'\')" ><i class="ti ti-trash"></i></button>'
-        +'</div>'
-        +'</div>';
-    }).join('');
-    // Store perm data for editUserById lookup
+    var r=await Promise.all([
+      fetch(SB_URL+'/rest/v1/'+DAP+'?select=id,role,config,expires_at,user_id',{headers:sbH()}),
+      fetch(SB_URL+'/rest/v1/analytics_access?select=user_id,granted_at',{headers:sbH()}),
+      fetch(SB_URL+'/rest/v1/users?select=id,full_name,email,role,active,last_login&active=eq.true',{headers:sbH()})
+    ]);
+    var perms=await r[0].json(), aa=await r[1].json(), users=await r[2].json();
+    if(!Array.isArray(perms)) throw new Error(perms.message||'Failed to load permissions');
+    if(!Array.isArray(aa)) throw new Error(aa.message||'Failed to load hub access');
+    if(!Array.isArray(users)) throw new Error(users.message||'Failed to load users');
+    var now=new Date(), permBy={}, aaBy={};
+    perms.forEach(function(p){permBy[p.user_id]=p;});
+    aa.forEach(function(a){aaBy[a.user_id]=a;});
     window._permMap={};
-    active.forEach(function(p){window._permMap[p.id]=p;});
+    perms.forEach(function(p){var u=users.filter(function(x){return x.id===p.user_id;})[0]||{};window._permMap[p.id]=Object.assign({},p,{users:u});});
+    _apEntries=users.filter(function(u){
+      return (u.role||'').toLowerCase()==='admin'||aaBy[u.id]||permBy[u.id];
+    }).map(function(u){
+      var p=permBy[u.id]||null;
+      var expired=!!(p&&p.expires_at&&new Date(p.expires_at)<=now);
+      var isAdmin=(u.role||'').toLowerCase()==='admin';
+      var acc=expired?{}:apAccessOf(p);
+      var status=isAdmin?'admin':((apCount(acc)+apDeptCount(acc))?'assigned':'hub');
+      return {id:u.id,u:u,perm:p,expired:expired,acc:acc,hasHub:isAdmin||!!aaBy[u.id],hubAt:aaBy[u.id]&&aaBy[u.id].granted_at,status:status,name:u.full_name||u.email||'Unknown'};
+    }).sort(function(a,b){return a.name.localeCompare(b.name);});
+    if(!_apSel||!_apEntries.some(function(e){return e.id===_apSel;})){
+      var firstHub=_apEntries.filter(function(e){return e.status==='hub';})[0];
+      _apSel=(firstHub||_apEntries[0]||{}).id||null;
+    }
+    apRender(); apRenderDetail();
   }catch(e){
     list.innerHTML='<div style="text-align:center;padding:24px 0;color:#dc2626;font-size:13px">Failed to load: '+escH(e.message)+'</div>';
   }
+}
+
+function apSetFilter(btn){
+  _apFilter=btn.dataset.f;
+  document.querySelectorAll('#ap-chips .ap-chip').forEach(function(c){c.classList.toggle('on',c===btn);});
+  apRender();
+}
+
+function apRender(){
+  var list=document.getElementById('ap-user-list');
+  var sect=document.getElementById('ap-sect-label');
+  var q=((document.getElementById('ap-search-input')||{}).value||'').trim().toLowerCase();
+  var rows=_apEntries.filter(function(e){
+    if(_apFilter!=='all'&&e.status!==_apFilter) return false;
+    if(!q) return true;
+    return (e.name+' '+(e.u.email||'')+' '+(e.u.role||'')+' '+((e.perm&&e.perm.role)||'')).toLowerCase().indexOf(q)>-1;
+  });
+  sect.textContent='Can open DalOS Analytics — '+_apEntries.length+(rows.length!==_apEntries.length?' · showing '+rows.length:'');
+  if(!rows.length){
+    list.innerHTML='<div style="text-align:center;padding:24px 12px;color:var(--text3);font-size:13px">'+(_apEntries.length?'No users match your search.':'No users have access yet.')+'</div>';
+    return;
+  }
+  list.innerHTML=rows.map(function(e){
+    var col=getAvColor(e.name), st=AP_STATUS[e.status];
+    return '<button type="button" class="ap-lr'+(e.id===_apSel?' sel':'')+'" onclick="apPick(\''+e.id+'\')">'
+      +'<span class="aav" style="background:'+col[0]+';color:'+col[1]+';flex-shrink:0">'+getInitials(e.name)+'</span>'
+      +'<span style="flex:1;min-width:0"><span class="nm">'+escH(e.name)+'</span><span class="sb">'+escH((e.u.role||'').replace(/_/g,' '))+' · '+st[0]+'</span></span>'
+      +'<span class="ap-dot" style="background:'+st[2]+'" aria-hidden="true"></span>'
+      +'</button>';
+  }).join('');
+}
+
+function apPick(id){
+  if(_apEdit&&!confirm('Discard unsaved changes?')) return;
+  _apSel=id; _apEdit=false; _apDraft=null; apRender(); apRenderDetail();
+}
+function apSetTab(t){_apTab=t;apRenderDetail();}
+function apStartEdit(){var e=apCur();if(!e)return;_apEdit=true;_apDraft=JSON.parse(JSON.stringify(e.acc||{}));apRenderDetail();}
+function apCancelEdit(){_apEdit=false;_apDraft=null;apRenderDetail();}
+function apCur(){return _apEntries.filter(function(e){return e.id===_apSel;})[0];}
+function apTog(p,k){
+  if(!_apEdit||!_apDraft) return;
+  var l=_apDraft[p]||[], i=l.indexOf(k);
+  if(i>-1) l.splice(i,1); else l.push(k);
+  if(l.length) _apDraft[p]=l; else delete _apDraft[p];
+  apRenderDetail();
+}
+function apTogRow(p){
+  if(!_apEdit||!_apDraft) return;
+  var valid=AP_DBS.map(function(d){return d[0];}).filter(function(d){return (AP_NA[p]||[]).indexOf(d)<0;});
+  var l=_apDraft[p]||[];
+  _apDraft[p]=(l.length===valid.length)?[]:valid.slice();
+  if(!_apDraft[p].length) delete _apDraft[p];
+  apRenderDetail();
+}
+
+function apRenderDetail(){
+  var box=document.getElementById('ap-detail'); if(!box) return;
+  var e=apCur();
+  if(!e){box.innerHTML='<div style="text-align:center;padding:60px 0;color:var(--text3);font-size:13px">Select a person to see their access.</div>';return;}
+  var isA=e.status==='admin', st=AP_STATUS[e.status], cfg=(e.perm&&e.perm.config)||{};
+  var acc=_apEdit?_apDraft:e.acc, col=getAvColor(e.name);
+  var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">'
+    +'<div style="display:flex;gap:14px;align-items:center"><div style="width:52px;height:52px;border-radius:50%;background:#142850;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">'+getInitials(e.name)+'</div>'
+    +'<div><div style="font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--navy)">'+escH(e.name)+'</div><div style="font-size:13px;color:var(--text2)">'+escH(e.u.email||'')+'</div></div></div>'
+    +'<span class="ap-badge '+st[1]+'">'+st[0]+'</span></div>';
+  h+='<div class="ap-facts">'
+    +'<div class="ap-fact"><div class="ap-fl">Workspace role</div><div class="ap-fv">'+escH((e.u.role||'—').replace(/_/g,' '))+'</div></div>'
+    +'<div class="ap-fact"><div class="ap-fl">Analytics role</div><div class="ap-fv">'+escH(isA?'admin':((e.perm&&e.perm.role)||'—').replace(/_/g,' '))+'</div></div>'
+    +'<div class="ap-fact"><div class="ap-fl">Dashboards</div><div class="ap-fv" style="font-family:var(--mono)">'+(isA?'All':(apCount(acc)+apDeptCount(acc))+' dashboards')+'</div></div>'
+    +'<div class="ap-fact"><div class="ap-fl">Last active</div><div class="ap-fv" style="font-family:var(--mono);font-size:12px">'+apFmtDate(e.u.last_login)+'</div></div>'
+    +'</div>';
+  if(e.status==='hub'&&!_apEdit){
+    h+='<div class="ap-note" style="background:#fff7ed;border:1px solid #fed7aa;color:#9a3412"><span><b>'+(e.expired?'Dashboard access expired.':'Can open the hub, but sees no dashboards.')+'</b> Assign products or departments to finish setup.</span><button class="ap-btn org" onclick="apStartEdit()">Assign dashboards</button></div>';
+  }
+  if(!e.hasHub&&!isA){
+    h+='<div class="ap-note" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e"><span><b>No hub access row.</b> Saving dashboards here also grants hub access so they can open Analytics.</span></div>';
+  }
+  if(isA){
+    h+='<div class="ap-note" style="background:#eff3fb;color:#142850"><span>Admins see every product and department by role. Nothing to assign.</span></div>';
+  }
+  var pc=isA?'all':apCount(acc), dc=isA?'all':apDeptCount(acc);
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">'
+    +'<div class="ap-tabs"><button class="ap-tab'+(_apTab==='p'?' on':'')+'" onclick="apSetTab(\'p\')">Products <span style="font-family:var(--mono)">'+pc+'</span></button>'
+    +'<button class="ap-tab'+(_apTab==='d'?' on':'')+'" onclick="apSetTab(\'d\')">Departments <span style="font-family:var(--mono)">'+dc+'</span></button></div>'
+    +(_apEdit?'<span style="font-size:12px;color:#c2410c;font-weight:600">'+(_apTab==='p'?'Click a cell to toggle · click a product name for its whole row':'Click a switch to toggle')+'</span>':'')+'</div>';
+  h+='<div class="'+(_apEdit?'ap-editing':'')+'">';
+  if(_apTab==='p'){
+    h+='<div class="ap-grid"><span style="text-align:left">Product</span>'+AP_DBS.map(function(d){return '<span>'+d[1]+'</span>';}).join('')+'<span></span>';
+    AP_PRODS.forEach(function(pp){
+      var p=pp[0], have=isA?AP_DBS.map(function(d){return d[0];}):(acc[p]||[]), na=AP_NA[p]||[];
+      var total=AP_DBS.length-na.length, got=have.filter(function(d){return na.indexOf(d)<0;}).length;
+      h+='<span style="text-align:left;font-size:13px;font-weight:600;color:var(--navy);'+(_apEdit?'cursor:pointer':'')+'"'+(_apEdit?' onclick="apTogRow(\''+p+'\')"':'')+'>'+pp[1]+'</span>';
+      AP_DBS.forEach(function(d){
+        if(na.indexOf(d[0])>-1){h+='<span class="ap-cell na">n/a</span>';return;}
+        var y=have.indexOf(d[0])>-1;
+        h+='<span class="ap-cell'+(y?' y':'')+'" role="img" aria-label="'+(y?'Has access':'No access')+'"'+(_apEdit?' onclick="apTog(\''+p+'\',\''+d[0]+'\')"':'')+'>'+(y?'✓':'–')+'</span>';
+      });
+      h+='<span style="font-family:var(--mono);color:var(--navy);font-weight:600">'+got+'/'+total+'</span>';
+    });
+    h+='</div><div style="margin-top:10px;font-size:11px;color:var(--text2)"><i class="ti ti-info-circle"></i> Product <b>Budget</b> controls the budget card on each product. The Labor Budget page itself also needs <b>Finance → Labor Budget</b> on the Departments tab.</div>';
+  } else {
+    var g='';
+    AP_DEPTS.forEach(function(x){
+      if(x.g!==g){g=x.g;h+='<div class="ap-fl" style="margin:'+(h.indexOf('ap-dr')>-1?'16px':'4px')+' 0 4px">'+escH(g)+'</div>';}
+      var right;
+      if(x.incl) right='<span class="ap-badge" style="background:#eff3fb;color:#142850">Included</span>';
+      else{
+        var on=isA||((acc[x.p]||[]).indexOf(x.k)>-1);
+        right='<button type="button" class="ap-tg'+(on?' on':'')+'" aria-label="'+escH(x.n)+'" aria-pressed="'+on+'"'+(_apEdit?' onclick="apTog(\''+x.p+'\',\''+x.k+'\')"':' tabindex="-1"')+'></button>';
+      }
+      h+='<div class="ap-dr"><div><div style="font-size:13px;font-weight:600;color:var(--navy)">'+escH(x.n)
+        +(x.tag?' <span class="ap-badge" style="background:#ede9fe;color:#6d28d9;font-size:10px;padding:1px 7px;margin-left:4px">'+x.tag+'</span>':'')
+        +'</div><div style="font-size:12px;color:var(--text2)">'+escH(x.d)+'</div></div>'+right+'</div>';
+    });
+  }
+  h+='</div>';
+  if(!isA&&e.perm){
+    var f=cfg.filters||{}, tabs=cfg.tabs||smTabs;
+    var fl=function(v,all){return (!v||v==='all')?all:(Array.isArray(v)?v.join(', '):String(v));};
+    h+='<div class="ap-scope"><div><div class="ap-fl">Tabs</div><div style="margin-top:4px">'+escH(tabs.map(function(t){return t.charAt(0).toUpperCase()+t.slice(1);}).join(', '))+'</div></div>'
+      +'<div><div class="ap-fl">Filters · expiry</div><div style="margin-top:4px">'+escH(fl(f.farms,'All farms')+' · '+fl(f.markets,'All markets')+' · '+fl(f.varieties,'All varieties'))
+      +' · <span style="font-family:var(--mono)">'+(e.perm.expires_at?new Date(e.perm.expires_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'No expiry')+'</span></div></div></div>';
+  }
+  h+='<div style="margin-top:18px"><div class="ap-fl" style="margin-bottom:4px">Recent activity</div><div id="ap-act"><div class="ap-act">Loading…</div></div></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">';
+  if(_apEdit){
+    h+='<button class="ap-btn pri" id="ap-save" onclick="apSave()">Save changes</button><button class="ap-btn sec" onclick="apCancelEdit()">Cancel</button>';
+  } else if(!isA){
+    h+='<button class="ap-btn pri" onclick="apStartEdit()">Edit access</button>';
+    if(e.perm) h+='<button class="ap-btn sec" onclick="editUserById(\''+e.perm.id+'\')">Role, filters and expiry</button>'
+      +'<button class="ap-btn dng" onclick="revokeUser(\''+e.perm.id+'\',\''+escH(e.name)+'\',\''+e.id+'\',\''+escH(e.u.email||'')+'\')">Revoke dashboards</button>';
+    else if(e.hasHub) h+='<button class="ap-btn dng" onclick="apRevokeHub(\''+e.id+'\',\''+escH(e.name)+'\')">Remove hub access</button>';
+  }
+  h+='</div>';
+  box.innerHTML=h;
+  apLoadActivity(e);
+}
+
+async function apLoadActivity(e){
+  var box=document.getElementById('ap-act'); if(!box) return;
+  var items=[];
+  if(e.hubAt) items.push({c:'#DC6428',t:'Hub access granted',at:e.hubAt});
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/dal_dashboard_views?user_id=eq.'+e.id+'&select=dashboard,viewed_at&order=viewed_at.desc&limit=4',{headers:sbH()});
+    var v=await r.json();
+    if(Array.isArray(v)) v.forEach(function(x){items.push({c:'#16a34a',t:'Opened '+String(x.dashboard||'dashboard').replace(/[_-]/g,' '),at:x.viewed_at});});
+  }catch(err){}
+  if(apCur()!==e) return; // selection changed while loading
+  items.sort(function(a,b){return new Date(b.at)-new Date(a.at);});
+  box.innerHTML=items.length?items.slice(0,5).map(function(i){return '<div class="ap-act"><span class="ap-dot" style="background:'+i.c+'"></span>'+escH(i.t)+'<span class="t">'+apFmtDate(i.at)+'</span></div>';}).join('')
+    :'<div class="ap-act">No recent activity.</div>';
+}
+
+async function apSave(){
+  var e=apCur(); if(!e||!_apDraft) return;
+  var btn=document.getElementById('ap-save'); if(btn){btn.disabled=true;btn.textContent='Saving…';}
+  var access={}, prods=[], dbsSet={};
+  Object.keys(_apDraft).forEach(function(p){var l=(_apDraft[p]||[]).filter(function(d){return smProdDbs(p).indexOf(d)>-1;});if(l.length){access[p]=l;prods.push(p);l.forEach(function(d){dbsSet[d]=true;});}});
+  var old=(e.perm&&e.perm.config)||{};
+  var config={access:access,products:prods,dashboards:Object.keys(dbsSet),
+    filters:old.filters||{farms:'all',markets:'all',varieties:'all'},tabs:old.tabs||smTabs.slice()};
+  try{
+    var res;
+    if(e.perm){
+      res=await fetch(SB_URL+'/rest/v1/'+DAP+'?id=eq.'+e.perm.id,{method:'PATCH',headers:Object.assign({},sbH(),{'Prefer':'return=minimal'}),
+        body:JSON.stringify({config:config,expires_at:e.expired?null:e.perm.expires_at})});
+    } else {
+      res=await fetch(SB_URL+'/rest/v1/'+DAP,{method:'POST',headers:Object.assign({},sbH(),{'Prefer':'return=minimal'}),
+        body:JSON.stringify({user_id:e.id,role:'viewer',config:config,expires_at:null})});
+    }
+    if(!res.ok){var err=await res.json().catch(function(){return {};});throw new Error(err.message||('HTTP '+res.status));}
+    if(!e.hasHub&&prods.length){
+      var me=(window.__DAL_ACC&&window.__DAL_ACC.userId)||null;
+      await fetch(SB_URL+'/rest/v1/analytics_access',{method:'POST',headers:Object.assign({},sbH(),{'Prefer':'return=minimal'}),
+        body:JSON.stringify({user_id:e.id,granted_by:me,note:'Granted from Access management'})}).catch(function(){});
+    }
+    if(e.u.email&&prods.length){
+      fetch(SB_URL+'/functions/v1/Send-access-request',{method:'POST',headers:{apikey:SB_ANON,'Content-Type':'application/json'},
+        body:JSON.stringify({type:e.perm?'update':'approval',userName:e.name,userEmail:e.u.email,role:(e.perm&&e.perm.role)||'viewer',
+          prodName:prods.join(', ')+' ('+Object.keys(dbsSet).join(', ')+')'})}).catch(function(){});
+    }
+    _apEdit=false; _apDraft=null;
+    await loadPanelUsers();
+  }catch(err){
+    alert('Failed to save: '+err.message);
+    if(btn){btn.disabled=false;btn.textContent='Save changes';}
+  }
+}
+
+// Hub-only user → remove their analytics_access row (they can no longer open the hub)
+async function apRevokeHub(userId,name){
+  if(!confirm('Remove DalOS Analytics hub access for '+name+'?\nThey will no longer be able to open DalOS Analytics.')) return;
+  var row=document.getElementById('arow-'+userId);
+  if(row){row.style.opacity='0.4';row.style.pointerEvents='none';}
+  try{
+    var res=await fetch(SB_URL+'/rest/v1/analytics_access?user_id=eq.'+userId,{method:'DELETE',headers:sbH()});
+    if(res.ok){setTimeout(loadPanelUsers,300);}
+    else{if(row){row.style.opacity='';row.style.pointerEvents='';}alert('Failed to remove access. Try again.');}
+  }catch(e){if(row){row.style.opacity='';row.style.pointerEvents='';}alert('Error: '+e.message);}
 }
 
 // ── PANEL: revoke — deletes from dal_analytics_permissions only ──
@@ -942,7 +1552,18 @@ async function requestAccess(prod, prodName, userId, btn){
     var s=JSON.parse(raw);
     var sess=(s&&s.access_token)?s:((s&&s.currentSession)?s.currentSession:null);
     var userEmail=(sess&&sess.user&&sess.user.email)||'';
-    var userName=(sess&&sess.user&&sess.user.user_metadata&&sess.user.user_metadata.full_name)||userEmail;
+    var userName=(sess&&sess.user&&sess.user.user_metadata&&sess.user.user_metadata.full_name)||'';
+    // Authoritative identity lives in public.users (auth metadata usually has no full_name for
+    // admin-provisioned accounts) — resolve from the profile so requests are never saved as "Unknown".
+    try{
+      var _pr=await fetch(SB_URL+'/rest/v1/users?id=eq.'+encodeURIComponent(userId)+'&select=full_name,email&limit=1',{headers:sbH()});
+      var _pd=await _pr.json();
+      if(Array.isArray(_pd)&&_pd[0]){
+        userName = _pd[0].full_name || userName || _pd[0].email || '';
+        userEmail = userEmail || _pd[0].email || '';
+      }
+    }catch(e){}
+    if(!userName) userName = userEmail || 'Unknown';
 
     // Save request to Supabase. Delete any prior row for this user+product first so a
     // re-request after a decline becomes a fresh PENDING row (upsert/merge left the old
@@ -1282,7 +1903,7 @@ const smDbSt={};smDbs.forEach(d=>smDbSt[d]=true);
 const smProds=['grapes','citrus','mango','pomegranate','potatoes','finance','operations'];
 // ── per-product-per-dashboard access state ──
 // smAccess[product] = {shipments:bool, qc:bool, harvest:bool, budget:bool}
-const smProdLabels={grapes:'Grapes',citrus:'Citrus',mango:'Mango',pomegranate:'Pomegranate',potatoes:'Potatoes',finance:'Finance (Dept)',operations:'Project Management'};
+const smProdLabels={grapes:'Grapes',citrus:'Citrus',mango:'Mango',pomegranate:'Pomegranate',potatoes:'Sweet Potatoes',finance:'Finance (Dept)',operations:'Project Management'};
 let smAccess={};
 function smBlankAccess(){var o={};smProds.forEach(function(p){o[p]={shipments:false,qc:false,harvest:false,budget:false,inventory:false,board_review:false};});return o;}
 /* Which dashboard columns apply to a given product (finance=budget only, operations=inventory only, else the 4 grapes-style). */
@@ -1599,6 +2220,18 @@ updateDate();
   }
 
   function H(){var tok=getToken();return {'apikey':SB_KEY,'Authorization':'Bearer '+tok,'Range':'0-99999'};}
+  /* 2026-12-03 (Tarek): hero Season NW = all products, active season 2026/27, from shipments_v2 (RPC get_shipment_v2_season_nw, total only).
+     The Grapes card below keeps its own 2025/26 figures (SID). */
+  var HERO_SID='3681f50e-8feb-4039-82b0-e1ee10cc4b81';
+  (async function heroNw(){
+    var el=document.getElementById('h-nw-top');
+    try{
+      var r=await fetch(SB_URL+'/rest/v1/rpc/get_shipment_v2_season_nw',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H()),body:JSON.stringify({p_season:HERO_SID})});
+      if(!r.ok)throw new Error(r.status);
+      var nw=Number(await r.json())||0;
+      if(el)el.textContent=nw>=1000?(nw/1000).toFixed(1)+'kT':nw.toFixed(1)+' T';
+    }catch(e){if(el)el.textContent='—';}
+  })();
   function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
   function num(v){var n=parseFloat(v);return isNaN(n)?0:n;}
 
@@ -1616,7 +2249,6 @@ updateDate();
         var topV=Object.entries(vars).sort((a,b)=>b[1]-a[1])[0];
         const wks=[...new Set(rows.map(r=>r.shipping_week).filter(Boolean))].sort((a,b)=>a-b);
         var nwTxt = nw>=1000?(nw/1000).toFixed(1)+'kT':nw.toFixed(1)+' T';
-        set('h-nw-top', nwTxt);
         set('h-nw2', nwTxt);
         set('h-ctr', ctrs);
         set('h-mkt', topM?topM[0]+' '+Math.round(topM[1]/nw*100)+'%':'—');
@@ -1740,6 +2372,8 @@ updateDate();
         wsRole=meta.role||meta.user_role||'';
       }
       var isAdmin=(wsRole.toLowerCase()==='admin');
+      // Shared with the homepage drill-down so dashboard cards match hub access.
+      window.__DAL_ACC={admin:isAdmin,userId:userId,requested:alreadyRequested,dbs:function(){return [];}};
 
       if(isAdmin){
         // Admin — show everything + admin buttons
@@ -1775,7 +2409,7 @@ updateDate();
           citrus:{id:'pc-citrus',name:'Citrus'},
           mango:{id:'pc-mango',name:'Mango'},
           pomegranate:{id:'pc-pomegranate',name:'Pomegranate'},
-          potatoes:{id:'pc-potatoes',name:'Potatoes'}
+          potatoes:{id:'pc-potatoes',name:'Sweet Potatoes'}
         };
         allCards.forEach(function(c){c.style.display='';c.classList.add('locked');c.onclick=null;});
         Object.keys(cardMap2).forEach(function(prod){
@@ -1813,6 +2447,7 @@ updateDate();
         return cfg.products||[];
       }
       var allowedProds=_allowedProds(cfg);
+      window.__DAL_ACC.dbs=function(p){return _dbsFor(cfg,p);};
       // Color the Grapes dashboard chips green by the user's grapes-accessible dashboards
       colorGrapesChips(allowedProds.indexOf('grapes')>-1?_dbsFor(cfg,'grapes'):[]);
 
@@ -1822,7 +2457,7 @@ updateDate();
         citrus:{id:'pc-citrus',name:'Citrus'},
         mango:{id:'pc-mango',name:'Mango'},
         pomegranate:{id:'pc-pomegranate',name:'Pomegranate'},
-        potatoes:{id:'pc-potatoes',name:'Potatoes'}
+        potatoes:{id:'pc-potatoes',name:'Sweet Potatoes'}
       };
 
       // Show all cards first, then lock/dim the ones not permitted
@@ -1880,5 +2515,7 @@ updateDate();
   if(new Date()>expires){document.querySelectorAll('.badge-new').forEach(function(b){b.remove();});}
 })();
 </script>
+<script>/* 2026-12-02: Live Products = product tiles with at least one live dashboard (was hard-coded 3) */
+(function(){try{var n=0;var names={};document.querySelectorAll('.pc-name').forEach(function(e){var c=e.closest('[class*="card"]');if(c&&c.querySelector('.pc-count.live'))names[e.textContent.trim()]=1;});n=Object.keys(names).length;if(n)document.getElementById('h-live-products').textContent=n;}catch(e){}})();</script>
 </body>
 </html>
