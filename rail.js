@@ -87,6 +87,9 @@
    +'.dal-star{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:8px;border:1px solid #e2e6f0;background:#fff;color:#8a95b0;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:0 1px 4px rgba(20,40,80,.08);transition:.15s}'
    +'.dal-star:hover{border-color:#DC6428;color:#DC6428}'
    +'.dal-star.on{background:#fff7ed;border-color:#fed7aa;color:#DC6428}'
+   +'.dal-star.dal-star-inl{position:static;width:26px;height:26px;flex-shrink:0;margin-left:auto;background:rgba(255,255,255,.7)}'
+   +'.dal-star.dal-star-inl.on{background:#fff7ed}'
+   +'.dal-star.dal-star-inl+.dt-arrow{margin-left:0}'
    +'@media(max-width:768px){.dal-ric .dal-tip{display:none}}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
@@ -211,56 +214,199 @@
   ov.addEventListener('click',function(){toggleFly(false);});
 
   /* ---- dashboard search ---- */
-  var CATALOG=[
-    {group:'Grapes',emo:'🍇',items:[
-      {n:'Shipments',href:'grapes_overview_branded.html'},
-      {n:'Quality Control',href:'daltex_qc.html'},
-      {n:'Harvest Funnel',href:'daltex_harvest_funnel.html'},
-      {n:'Labor Budget',href:'labor_budget.html?product=Grapes'}
-    ]},
-    {group:'Citrus',emo:'🍊',items:[
-      {n:'Shipments',href:'citrus_overview.html'},
-      {n:'Harvest Funnel',href:'citrus_harvest_funnel.html'},
-      {n:'Labor Budget',href:'labor_budget.html?product=Citrus'}
-    ]},
-    {group:'Mango',emo:'🥭',items:[
-      {n:'Shipments',href:'mango_overview.html'},
-      {n:'Labor Budget',href:'labor_budget.html?product=Mango'}
-    ]},
-    {group:'Pomegranate',emo:'🍎',items:[
-      {n:'Shipments',href:'pom_overview.html'},
-      {n:'Labor Budget',href:'labor_budget.html?product=Pomegranate'}
-    ]},
-    {group:'Finance',emo:'💰',items:[
-      {n:'Labor Budget',href:'labor_budget.html'},
-      {n:'Board Review 2026',href:'budget-2026-board-review.html'}
-    ]},
-    {group:'Project Management',emo:'📋',items:[
-      {n:'Procurement',href:'procurement_hub.html'},
-      {n:'Inventory',href:'inventory_tracking.html'}
-    ]}
-  ];
+  // The catalog is discovered, not hardcoded: crawl index.html → every product/department
+  // hub tile it links to → each hub's live dashboard cards (a.dash-card with an href or
+  // data-href), recursing into sub-hubs. A new dashboard appears in search as soon as its
+  // card is on a hub. Permission keys per item (matches config.access = {pk:[dk,...]}):
+  //   pk = the top-level hub's p_product
+  //   dk = card data-dk || target page's __DALOS_ACCESS_CHECK p_dashboard || card id "dc-<dk>"
+  // Result is cached in localStorage for CAT_TTL and refreshed in the background.
+  var ROOT=new URL('.',(document.currentScript&&document.currentScript.src)||location.href).href;
+  // v2: v1 caches could hold an empty list (crawl found no hubs) for an hour.
+  var CAT_KEY='dalos_search_catalog_v2', CAT_TTL=60*60*1000;
+  var CATALOG=null, catFresh=false, catLoading=null, catFailed=false;
+  try{
+    localStorage.removeItem('dalos_search_catalog_v1');
+    var cc=JSON.parse(localStorage.getItem(CAT_KEY)||'null');
+    // An empty cached list is never trusted: it means a broken crawl, not "no dashboards".
+    if(cc&&Array.isArray(cc.cat)&&cc.cat.length){ CATALOG=cc.cat; catFresh=(Date.now()-cc.t)<CAT_TTL; }
+  }catch(e){}
+
+  var pageCache={};
+  function fetchPage(url){
+    url=url.split('#')[0].split('?')[0];
+    if(!pageCache[url]) pageCache[url]=fetch(url,{credentials:'same-origin'})
+      .then(function(r){return r.ok?r.text():'';})
+      .then(function(t){return {html:t,doc:t?new DOMParser().parseFromString(t,'text/html'):null};})
+      .catch(function(){return {html:'',doc:null};});
+    return pageCache[url];
+  }
+  function accessArgs(html){
+    var m=/__DALOS_ACCESS_CHECK\s*=\s*\{[^;]*?p_product\s*:\s*['"]([^'"]+)['"](?:\s*,\s*p_dashboard\s*:\s*['"]([^'"]+)['"])?/.exec(html||'');
+    return m?{pk:m[1],dk:m[2]||''}:{pk:'',dk:''};
+  }
+  function txt(el){ return el?el.textContent.replace(/\s+/g,' ').trim():''; }
+  function emoOf(el){ var t=txt(el); return (t&&t.length<=4&&!/[A-Za-z0-9]/.test(t))?t:''; }
+  function relUrl(u){ return u.indexOf(ROOT)===0?u.slice(ROOT.length):u; }
+  function sameOrigin(u){ return u.origin===location.origin; }
+
+  function crawlHub(hubUrl,seen,depth){
+    return fetchPage(hubUrl).then(function(p){
+      if(!p.doc) return [];
+      var cards=[].slice.call(p.doc.querySelectorAll('a.dash-card'));
+      return Promise.all(cards.map(function(c){
+        var h=c.getAttribute('href')||c.getAttribute('data-href');
+        if(!h||h.charAt(0)==='#') return [];
+        var u=new URL(h,hubUrl); if(!sameOrigin(u)) return [];
+        var key=u.href.split('#')[0];
+        if(seen[key]) return []; seen[key]=1;
+        var item={n:txt(c.querySelector('.dc-name'))||txt(c),href:relUrl(key),emo:emoOf(c.querySelector('.dc-icon')),dk:c.getAttribute('data-dk')||''};
+        if(item.dk) return [item];              // explicit key → no need to open the target
+        return fetchPage(key).then(function(t){
+          item.dk=accessArgs(t.html).dk||(c.id||'').replace(/^dc-/,'');
+          var isHub=t.doc&&t.doc.querySelector('a.dash-card');
+          if(isHub&&depth<3) return crawlHub(key,seen,depth+1).then(function(sub){return [item].concat(sub);});
+          return [item];
+        });
+      })).then(function(lists){return [].concat.apply([],lists);});
+    });
+  }
+  function buildCatalog(){
+    if(catLoading) return catLoading;
+    var indexUrl=ROOT+'index.html';
+    catLoading=fetchPage(indexUrl).then(function(p){
+      if(!p.doc) throw new Error('index.html unavailable');
+      var hubs=[], hubSeen={};
+      [].slice.call(p.doc.querySelectorAll('.product-card,.dept-card')).forEach(function(el){
+        // data-hub: home-page cards that drill in place (no href) name their hub page here.
+        var h=el.getAttribute('data-hub')||el.getAttribute('href'), m=/location(?:\.href)?\s*=\s*['"]([^'"]+)['"]/.exec(el.getAttribute('onclick')||'');
+        h=h||(m&&m[1]); if(!h) return;
+        var u=new URL(h,indexUrl); if(!sameOrigin(u)||hubSeen[u.href]) return; hubSeen[u.href]=1;
+        hubs.push({url:u.href,group:txt(el.querySelector('.pc-name,.dept-name')),emo:emoOf(el.querySelector('.pc-icon,.dept-icon'))});
+      });
+      var seen={}; seen[indexUrl]=1;
+      return Promise.all(hubs.map(function(hb){
+        return fetchPage(hb.url).then(function(hp){
+          var aa=accessArgs(hp.html), pk=aa.pk;
+          var title=((hp.doc&&hp.doc.title)||'').split('·')[0].trim();
+          var group=hb.group||title;
+          return crawlHub(hb.url,seen,0).then(function(items){
+            // A "hub" that is itself a single dashboard (no cards, has p_dashboard) → one item.
+            if(!items.length&&aa.dk&&hp.doc&&!hp.doc.querySelector('a.dash-card')){
+              items=[{n:title||group,href:relUrl(hb.url.split('#')[0]),emo:hb.emo,dk:aa.dk}];
+            }
+            if(!pk||!items.length) return null;
+            return {group:group,emo:hb.emo||items[0].emo||'📊',pk:pk,items:items};
+          });
+        });
+      }));
+    }).then(function(groups){
+      groups=groups.filter(Boolean);
+      if(!groups.length) throw new Error('crawl found no dashboards');   // never cache/show an empty list
+      CATALOG=groups; catFresh=true; catFailed=false;
+      try{ localStorage.setItem(CAT_KEY,JSON.stringify({t:Date.now(),cat:CATALOG})); }catch(e){}
+    }).catch(function(e){
+      console.warn('[rail] dashboard catalog crawl failed',e);
+      catFresh=true;                          // don't retry on every render; next page load will
+      if(!CATALOG){ CATALOG=[]; catFailed=true; }
+    }).then(function(){
+      catLoading=null; pageCache={};
+      if(searchOpen) renderSearch(document.getElementById('dal-srch-in').value);
+    });
+    return catLoading;
+  }
+  // ── access gate for search results ──
+  // ACCESS: null = not loaded yet (show all briefly); {admin:bool, set:Set('pk::dk')}
+  // ACCESS.err: the check itself failed (no session yet, 401, network) — that is NOT
+  // "no access", so search says so and retries instead of telling the user to ask an admin.
+  var ACCESS=null, accessLoading=false, accessAt=0, accessRetry=null;
+  function accessAllows(pk,dk){
+    if(!ACCESS||ACCESS.err) return true;  // not resolved → don't hide anything
+    if(ACCESS.admin) return true;         // admins see everything
+    return ACCESS.set.has(pk+'::'+dk);
+  }
+  function rerender(){ if(searchOpen)renderSearch(document.getElementById('dal-srch-in').value); }
+  function accessFailed(){
+    if(!ACCESS||ACCESS.err) ACCESS={err:true};   // keep a good earlier result over a failed refresh
+    rerender();
+    clearTimeout(accessRetry); accessRetry=setTimeout(function(){loadAccess(true);},4000);
+  }
+  function loadAccess(force){
+    if(accessLoading) return;
+    if(!force&&ACCESS&&!ACCESS.err&&Date.now()-accessAt<60000) return;   // fresh enough
+    var s=getSession();
+    if(!s){ accessFailed(); return; }
+    accessLoading=true;
+    var h=sbHead(window.__DALOS_TOKEN||s.token);  // gate.js's validated token beats the raw stored one
+    function get(u){ return fetch(u,{headers:h}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
+    Promise.all([
+      get(SB_URL+'/rest/v1/users?id=eq.'+s.id+'&select=role&limit=1'),
+      get(SB_URL+'/rest/v1/dal_analytics_permissions?user_id=eq.'+s.id+'&select=role,config,expires_at&limit=1')
+    ]).then(function(res){
+      accessLoading=false; accessAt=Date.now();
+      var wsRole=((res[0][0]&&res[0][0].role)||'').toLowerCase();
+      var perm=res[1][0];
+      var admin = wsRole==='admin' || (perm && ['admin','director'].indexOf(((perm.role)||'').toLowerCase())>-1);
+      var set=new Set();
+      var expired = perm && perm.expires_at && (new Date(perm.expires_at) < new Date());
+      if(perm && perm.config && perm.config.access && !expired){
+        var acc=perm.config.access;
+        Object.keys(acc).forEach(function(pk){ (acc[pk]||[]).forEach(function(dk){ set.add(pk+'::'+dk); }); });
+      }
+      ACCESS={admin:!!admin,set:set};
+      rerender();
+    }).catch(function(e){ accessLoading=false; console.warn('[rail] access check failed',e); accessFailed(); });
+  }
   function renderSearch(q){
+    var body=document.getElementById('dal-srch-body');
+    if(ACCESS===null){ body.innerHTML='<div class="dal-srch-empty">Loading your dashboards…</div>'; loadAccess(); return; }
+    if(ACCESS.err){ body.innerHTML='<div class="dal-srch-empty">Couldn’t check your dashboard access.<br>Retrying…</div>'; return; }
+    if(!catFresh) buildCatalog();
+    if(CATALOG===null){ body.innerHTML='<div class="dal-srch-empty">Loading your dashboards…</div>'; return; }
+    if(catFailed){ body.innerHTML='<div class="dal-srch-empty">Couldn’t load the dashboard list.<br>Refresh the page to try again.</div>'; return; }
     q=(q||'').trim().toLowerCase();
-    var body=document.getElementById('dal-srch-body'), html='', hits=0;
+    var html='', hits=0, anyAccessible=0;
     CATALOG.forEach(function(g){
-      var matches=g.items.filter(function(it){return !q || it.n.toLowerCase().indexOf(q)>-1 || g.group.toLowerCase().indexOf(q)>-1;});
+      var allowed=g.items.filter(function(it){return accessAllows(g.pk,it.dk);});
+      anyAccessible+=allowed.length;
+      var matches=allowed.filter(function(it){return !q || it.n.toLowerCase().indexOf(q)>-1 || g.group.toLowerCase().indexOf(q)>-1;});
       if(!matches.length)return;
       hits+=matches.length;
       html+='<div class="dal-sect">'+g.emo+' '+g.group+'</div>'+matches.map(function(it){
-        return '<a class="dal-frow" href="'+it.href+'"><span class="dal-femo">'+g.emo+'</span>'
+        return '<a class="dal-frow" href="'+it.href+'"><span class="dal-femo">'+(it.emo||g.emo)+'</span>'
           +'<div style="flex:1;min-width:0"><div class="dal-fnm">'+it.n+'</div><div class="dal-fcx">'+g.group+'</div></div></a>';
       }).join('');
     });
-    body.innerHTML=hits?html:'<div class="dal-srch-empty">No dashboards match “'+(q||'')+'”.</div>';
+    if(hits){ body.innerHTML=html; }
+    else if(!anyAccessible){ body.innerHTML='<div class="dal-srch-empty">You don’t have access to any dashboards yet.<br>Ask an admin to grant access.</div>'; }
+    else { body.innerHTML='<div class="dal-srch-empty">No dashboards match “'+(q||'')+'”.</div>'; }
   }
   var searchOpen=false;
   function toggleSearch(v){
     searchOpen=(v===undefined)?!searchOpen:v;
     if(searchOpen)toggleFly(false);
     sov.classList.toggle('on',searchOpen);
-    if(searchOpen){ renderSearch(''); var inp=document.getElementById('dal-srch-in'); inp.value=''; setTimeout(function(){inp.focus();},60); }
+    if(searchOpen){
+      loadAccess();                                                     // refresh if older than a minute or failed
+      if(catFailed){ catFailed=false; catFresh=false; CATALOG=null; }   // retry a failed crawl
+      renderSearch(''); var inp=document.getElementById('dal-srch-in'); inp.value=''; setTimeout(function(){inp.focus();},60);
+    }
   }
+  // Type-to-search: a printable key pressed while nothing editable has focus opens search with it.
+  function typingTarget(el){
+    if(!el||el===document.body) return false;
+    var t=(el.tagName||'').toLowerCase();
+    return t==='input'||t==='textarea'||t==='select'||el.isContentEditable;
+  }
+  document.addEventListener('keydown',function(e){
+    if(searchOpen||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing) return;
+    if(!e.key||e.key.length!==1||e.key===' ') return;
+    if(typingTarget(document.activeElement)) return;
+    if(document.querySelector('[role="dialog"][aria-modal="true"]:not([hidden])')) return;
+    e.preventDefault();
+    toggleSearch(true);
+    var inp=document.getElementById('dal-srch-in'); inp.value=e.key; inp.focus(); renderSearch(e.key);
+  });
   sov.addEventListener('click',function(e){ if(e.target===sov)toggleSearch(false); });
   document.getElementById('dal-srch-in').addEventListener('input',function(){renderSearch(this.value);});
   document.addEventListener('keydown',function(e){
@@ -367,6 +513,27 @@
       star.title=on?'Unpin from favorites':'Pin to favorites';
       star.innerHTML=ic('star',16,on);
     });
+    // Home-page glass tiles (index.html drill-down): star sits inline before the arrow.
+    document.querySelectorAll('a.dtile[href]').forEach(function(tile){
+      var href=tile.getAttribute('href'); if(!href||href==='#')return;
+      var head=tile.querySelector('.dt-head'), nameEl=tile.querySelector('.dt-name'); if(!head||!nameEl)return;
+      var name=nameEl.textContent.trim();
+      var ico=tile.querySelector('.dt-ico'), emo=ico?ico.textContent.trim():''; if(!emo||emo.length>4)emo='📊';
+      var grid=tile.closest('#dept-grid')?'dept':'prod';
+      var crumb=document.getElementById(grid+'-crumb');
+      var tctx=crumb?crumb.textContent.replace(/\s*›\s*/g,' · ').trim():ctx;
+      var on=isFav(href);
+      var star=tile.querySelector('.dal-star');
+      if(!star){
+        star=document.createElement('button'); star.className='dal-star dal-star-inl'; star.type='button';
+        star.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+          toggleFav({href:href,name:name,emo:emo,ctx:tctx});});
+        var arrow=head.querySelector('.dt-arrow'); head.insertBefore(star,arrow||null);
+      }
+      star.classList.toggle('on',on);
+      star.title=on?'Unpin from favorites':'Pin to favorites';
+      star.innerHTML=ic('star',14,on);
+    });
   }
 
   /* ---- init ---- */
@@ -382,6 +549,10 @@
   setTimeout(decorate,800); setTimeout(decorate,2500);
   // Sync favorites from Supabase for the signed-in user (retry once in case the session loads late).
   pullFavs(); setTimeout(pullFavs,1500);
+  // Resolve which dashboards this user may open, so search only lists accessible ones.
+  loadAccess(); setTimeout(loadAccess,1800);
+  // Refresh the search catalog in the background (after the page's own data has had a head start).
+  if(!catFresh) setTimeout(buildCatalog,2500);
 
   window.DalRail={toggleFav:toggleFav,showAccess:showAccess,refresh:function(){renderFlyout();updateCount();decorate();}};
 })();
